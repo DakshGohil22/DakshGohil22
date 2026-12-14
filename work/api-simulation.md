@@ -1,17 +1,13 @@
-# API mocking platform
+# Stateful API mocking and testing platform
 
-At Crest Data, I designed and built a mock server that creates endpoints from OpenAPI 3.0 and Postman specifications. Frontend and QA teams use it when they need to work with an API before the backend is ready.
+At Crest Data, I built a stateful API mocking platform that can mock any API's requests and responses from a sample payload, an OpenAPI 3.0 spec or a Postman collection. It is used across the organization in multiple Crest Data products, including Neuwave, and in client-facing projects.
 
-The platform supports:
+## What it does
 
-- State shared across multiple APIs.
-- Weighted and randomized responses.
-- Conditional responses and rate limiting.
-- Error scenarios such as malformed JSON and oversized payloads.
-- MCP integration to help generate endpoints and example responses from user requests.
+- **AI-powered mock generation through MCP:** give it a response payload or a Postman collection and it mocks the full API set, including natural-language endpoint creation and negative tests for HTTP 404 and 500 errors, malformed JSON and oversized payloads.
+- **Proxy mode:** routes real API calls (for example, Google APIs proxied on a VM from their API specs) to the mock server, so teams can test against realistic responses before test environments exist.
+- **Realistic behavior:** pagination, rate limiting, caching, shared API state, conditional and weighted responses, negative scenarios and log generation, with JSON and NDJSON output.
 
-It was adopted across the organization's QA teams and is also used by customers. It reduced the work involved in creating and maintaining test fixtures.
-
-**Stack:** Java, Spring Boot, Redis, Docker, MCP.
+It cut the manual work of setting up and maintaining test fixtures.
 
 [Back to profile](../README.md)

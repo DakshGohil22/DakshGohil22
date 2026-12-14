@@ -1,17 +1,18 @@
 # Cloud integrations and security
 
-## GCS connector
+## Google Cloud Storage connector
 
-At Crest Data, I built a connector that collects users, roles, permissions, activity logs, and objects from customer Google Cloud Storage accounts and publishes the data to Kafka.
+At Crest Data, I built a production connector that streams cloud identities, IAM permissions, activity logs and storage objects from Google Cloud Storage into Apache Kafka.
 
-It includes OAuth 2.0 onboarding, pagination, retries, and incremental fetching. I tested it with JUnit and Python tests, as well as live GCS integration tests.
+It includes self-service OAuth 2.0 onboarding, incremental fetching, pagination and retries, and is verified with JUnit, Python and live cloud integration tests.
 
-## Cloud security controls
+## Cloud Security Posture Management (CSPM)
 
-I built harvesting and detection logic for more than 200 controls in a CSPM platform covering AWS, GCP, Azure, and StackIt. The work involves turning security conditions defined by researchers into resource collectors and SQL queries.
+A multi-cloud security platform that continuously harvests cloud resource configuration data and evaluates it against hundreds of security controls to surface misconfigurations, compliance gaps and exposure risks.
 
-I also built and maintain a cloud-provider collector layer. It calls provider APIs, handles pagination and rate limits, and maps different response formats into the shared database schema used by the platform.
-
-**Stack:** Java, Kafka, PostgreSQL, Hibernate/JPA, OAuth 2.0, REST APIs.
+- Built dedicated collectors for the full range of cloud resources on AWS, Azure, GCP and STACKIT, covering compute, IAM, KMS, database, storage and messaging services, in a shared resource-ID and provider schema.
+- Engineered each collector with API client builders, normalized responses, pagination and rate-limited retries for reliable, continuous harvesting across all four providers.
+- Wrote 200+ SQL-based security controls, such as publicly visible S3 buckets or destructive permissions used on resources changed in the last 30 days.
+- Classified findings by severity, from critical to minor, so teams can continuously monitor at-risk resources and prioritize remediation.
 
 [Back to profile](../README.md)
